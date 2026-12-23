@@ -10,7 +10,7 @@ plugins {
 kotlin {
     androidTarget { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }
     jvm("desktop")
-    wasmJs { browser() }
+    //wasmJs { browser() }
     listOf(iosX64(), iosArm64(), iosSimulatorArm64()).forEach {
         it.binaries.framework { baseName = "ComposeApp"; isStatic = true }
     }
@@ -46,7 +46,7 @@ android {
     compileSdk = 35
     defaultConfig {
         applicationId = "com.hibernicus.saber"
-        minSdk = 24
+        minSdk = 31
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
