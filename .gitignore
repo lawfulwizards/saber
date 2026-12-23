@@ -1,10 +1,46 @@
+cat > .gitignore <<'EOF'
+# Gradle
 .gradle/
 build/
+!gradle/wrapper/gradle-wrapper.jar
+.kotlin/
+
+# Local config
 local.properties
+keystore.properties
+
+# IDE
 .idea/
 *.iml
-.DS_Store
-Pods/
+.vscode/
+captures/
+
+# Native build
+.externalNativeBuild/
+.cxx/
+*.so
 *.hprof
+
+# KMP / JS toolchain
+node_modules/
+.yarn/
+kotlin-js-store/
+
+# Apple
+iosApp/Pods/
+iosApp/build/
+*.xcuserstate
 xcuserdata/
+
+# Signing
+*.jks
+*.keystore
+
+# Runtime artifacts
+probe.json
 *.zip
+
+# OS
+.DS_Store
+Thumbs.db
+EOF
