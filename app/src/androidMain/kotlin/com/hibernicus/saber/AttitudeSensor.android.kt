@@ -4,16 +4,21 @@ import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
+import android.os.Build
+import androidx.annotation.RequiresApi
 import kotlin.math.abs
 import kotlin.math.sqrt
 
-actual class AttitudeSensor(
+@RequiresApi(Build.VERSION_CODES.CUPCAKE)
+actual class AttitudeSensor actual constructor(
     private val onAttitude: (FloatArray) -> Unit,
     private val onGyro: (Vec3) -> Unit,
     private val onJerk: (Float) -> Unit
 ) : SensorEventListener {
 
+    @RequiresApi(Build.VERSION_CODES.M)
     private val sm = appContext.getSystemService(SensorManager::class.java)
+    @RequiresApi(Build.VERSION_CODES.M)
     private val attitude = sm.getDefaultSensor(Sensor.TYPE_GAME_ROTATION_VECTOR)
         ?: sm.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
     private val gyro = sm.getDefaultSensor(Sensor.TYPE_GYROSCOPE)
@@ -30,6 +35,7 @@ actual class AttitudeSensor(
 
     actual fun stop() = sm.unregisterListener(this)
 
+    @RequiresApi(Build.VERSION_CODES.GINGERBREAD)
     override fun onSensorChanged(e: SensorEvent) {
         when (e.sensor.type) {
             Sensor.TYPE_GAME_ROTATION_VECTOR, Sensor.TYPE_ROTATION_VECTOR -> {

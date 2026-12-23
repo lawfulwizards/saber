@@ -1,0 +1,4 @@
+e: file:///C:/Users/lawfu/AndroidStudioProjects/Saber/app/src/androidMain/kotlin/com/hibernicus/saber/AttitudeSensor.android.kt:10:28 Declaration must be marked with 'actual'.
+e: file:///C:/Users/lawfu/AndroidStudioProjects/Saber/app/src/androidMain/kotlin/com/hibernicus/saber/CameraProbe.kt:103:36 Unresolved reference 'ResolutionSelector'.
+e: file:///C:/Users/lawfu/AndroidStudioProjects/Saber/app/src/androidMain/kotlin/com/hibernicus/saber/CameraProbe.kt:104:40 Unresolved reference 'ResolutionStrategy'.
+e: file:///C:/Users/lawfu/AndroidStudioProjects/Saber/app/src/androidMain/kotlin/com/hibernicus/saber/CameraProbe.kt:104:75 Unresolved reference 'ResolutionStrategy'.
